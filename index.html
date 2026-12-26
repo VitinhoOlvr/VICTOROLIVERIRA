@@ -33,6 +33,37 @@
 @media(max-width:850px){.marketing-grid{grid-template-columns:repeat(2,1fr)}.marketing-hero{grid-template-columns:1fr}.ad-preview{max-width:520px;width:100%;margin:auto}}
 @media(max-width:600px){.marketing-hero{padding:22px}.marketing-grid{grid-template-columns:1fr}.marketing-note{align-items:flex-start;flex-direction:column}}
 
+
+/* DEMONSTRAÇÃO DE CRIATIVOS — carrossel animado em loop */
+.ad-loop-screen{position:relative;min-width:0;padding:15px;border:1px solid #c8a45d55;border-radius:20px;background:linear-gradient(145deg,#171612,#080808);box-shadow:0 25px 70px #0009;overflow:hidden}
+.ad-loop-head,.ad-loop-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#aaa;font-size:.61rem;letter-spacing:.12em}
+.ad-loop-head>span,.ad-loop-foot>span:first-child{display:flex;align-items:center;gap:8px}
+.ad-loop-head>span i,.ad-loop-foot>span i{width:7px;height:7px;border-radius:50%;background:#55d58a;box-shadow:0 0 12px #55d58a;display:inline-block}
+.ad-loop-head>b{color:var(--gold2);font-size:.58rem;border:1px solid #c8a45d55;border-radius:30px;padding:6px 9px}
+.ad-loop-stage{position:relative;height:390px;margin:13px 0;overflow:hidden;border-radius:13px;background:#10100e}
+.ad-loop-slide{position:absolute;inset:0;padding:14px;display:flex;flex-direction:column;opacity:0;animation:adSlideCycle 15s infinite;pointer-events:none}
+.ad-slide-one{animation-delay:0s}.ad-slide-two{animation-delay:5s}.ad-slide-three{animation-delay:10s}
+.ad-slide-meta{display:flex;align-items:center;gap:9px;color:#d8d1c4;font-size:.66rem}
+.ad-slide-meta>b{width:27px;height:27px;display:grid;place-items:center;border-radius:9px;background:linear-gradient(135deg,#e8ca88,#9b7335);color:#17130b;font:800 .7rem Manrope}
+.ad-slide-meta small{margin-left:auto;color:#aaa}
+.ad-slide-visual{flex:1;min-height:205px;margin:12px 0;border-radius:10px;padding:22px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;position:relative}
+.ad-slide-visual:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff35;border-radius:50%;right:-48px;bottom:-80px;box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff06}
+.ad-slide-visual>span,.ad-slide-visual>i{font-style:normal;font-size:.56rem;letter-spacing:.18em;font-weight:700;color:#f4d999}
+.ad-slide-visual strong{font:800 clamp(1.65rem,3vw,2.5rem)/1.02 Manrope;letter-spacing:-.06em;margin:16px 0;max-width:340px}
+.ad-slide-visual em{font-style:normal;color:#f1d18b}
+.ad-slide-visual>i{font-size:.53rem}
+.ad-visual-business{background:radial-gradient(circle at 80% 20%,#c8a45d77,transparent 40%),linear-gradient(135deg,#3a2c17,#12100c 70%)}
+.ad-visual-product{background:radial-gradient(circle at 78% 30%,#b56d3b88,transparent 38%),linear-gradient(135deg,#45251b,#130d0b 72%)}
+.ad-visual-local{background:radial-gradient(circle at 78% 25%,#668b6a88,transparent 40%),linear-gradient(135deg,#1c382b,#0c1511 72%)}
+.ad-slide-caption{display:grid;gap:5px;color:#eee}
+.ad-slide-caption>b{font:700 .82rem Manrope}.ad-slide-caption>span{font-size:.68rem;color:#aaa}
+.ad-slide-caption button{justify-self:start;margin-top:8px;border:0;border-radius:7px;padding:8px 12px;background:#e4c783;color:#17130b;font-size:.65rem;font-weight:800}
+.ad-loop-foot{font-size:.53rem;letter-spacing:.08em}
+@keyframes adSlideCycle{0%,3%{opacity:0;transform:translateY(14px) scale(.985)}7%,29%{opacity:1;transform:translateY(0) scale(1)}34%,100%{opacity:0;transform:translateY(-10px) scale(1.01)}}
+@media(max-width:850px){.ad-loop-screen{max-width:520px;width:100%;margin:auto}.ad-loop-stage{height:360px}}
+@media(max-width:600px){.ad-loop-screen{padding:12px}.ad-loop-stage{height:340px}.ad-slide-visual{padding:18px}.ad-loop-foot{font-size:.46rem}}
+@media(prefers-reduced-motion:reduce){.ad-loop-slide{animation:none;opacity:0}.ad-slide-one{opacity:1}}
+
 /* OLIVEIRA WEB DEV — aprimoramento visual e navegação */
 .brand-logo{display:block;width:235px;height:auto;max-height:52px;object-fit:contain;object-position:left center}
 .hero{height:auto;min-height:820px;max-height:none;padding:125px 0 90px}
@@ -274,10 +305,26 @@ main{padding-top:88px;min-height:calc(100svh - 88px)}
     <p>Planejamento e gestão de campanhas patrocinadas para apresentar sua empresa a públicos relevantes, atrair atenção e gerar oportunidades de contato.</p>
     <a class="btn btn-primary" href="#configurador">Solicitar proposta de anúncios ↗</a>
    </div>
-   <div class="ad-preview" aria-label="Prévia ilustrativa de campanha digital">
-    <div class="ad-preview-top"><span>PRÉVIA DE CAMPANHA</span><b>AD</b></div>
-    <div class="ad-preview-art"><span>SEU NEGÓCIO</span><strong>Mais pessoas<br>conhecendo<br><em>sua marca.</em></strong><i>PUBLICIDADE DIGITAL</i></div>
-    <div class="ad-preview-bottom"><span>Instagram</span><span>Facebook</span><span>Meta Ads</span></div>
+   <div class="ad-loop-screen reveal" aria-label="Demonstração animada em loop de diferentes formatos de anúncios">
+    <div class="ad-loop-head"><span><i></i> PRÉVIA DE ANÚNCIOS</span><b>SIMULAÇÃO</b></div>
+    <div class="ad-loop-stage">
+     <article class="ad-loop-slide ad-slide-one">
+      <div class="ad-slide-meta"><b>OW</b><span>Oliveira Web Dev · Patrocinado</span><small>•••</small></div>
+      <div class="ad-slide-visual ad-visual-business"><span>SUA MARCA MERECE</span><strong>Ser vista<br><em>por mais pessoas.</em></strong><i>ANUNCIE COM ESTRATÉGIA</i></div>
+      <div class="ad-slide-caption"><b>Faça seu negócio chegar mais longe.</b><span>Conheça soluções para divulgar sua empresa.</span><button type="button" tabindex="-1">Saiba mais ↗</button></div>
+     </article>
+     <article class="ad-loop-slide ad-slide-two">
+      <div class="ad-slide-meta"><b>OW</b><span>Campanha de produto · Patrocinado</span><small>•••</small></div>
+      <div class="ad-slide-visual ad-visual-product"><span>DESTAQUE DA SEMANA</span><strong>Seu produto<br><em>em evidência.</em></strong><i>CRIATIVO + PÚBLICO CERTO</i></div>
+      <div class="ad-slide-caption"><b>Apresente o que sua empresa tem de melhor.</b><span>Uma campanha pensada para despertar interesse.</span><button type="button" tabindex="-1">Ver oferta ↗</button></div>
+     </article>
+     <article class="ad-loop-slide ad-slide-three">
+      <div class="ad-slide-meta"><b>OW</b><span>Negócio local · Patrocinado</span><small>•••</small></div>
+      <div class="ad-slide-visual ad-visual-local"><span>PERTINHO DE QUEM IMPORTA</span><strong>Mais gente<br><em>perto do seu negócio.</em></strong><i>ALCANCE LOCAL</i></div>
+      <div class="ad-slide-caption"><b>Conecte sua empresa ao público da sua região.</b><span>Segmentação alinhada aos seus objetivos.</span><button type="button" tabindex="-1">Fale conosco ↗</button></div>
+     </article>
+    </div>
+    <div class="ad-loop-foot"><span><i></i> ANIMAÇÃO DEMONSTRATIVA</span><span>INSTAGRAM · FACEBOOK · META ADS</span></div>
    </div>
   </div>
   <div class="marketing-grid">
